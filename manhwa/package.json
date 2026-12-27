@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "dependencies": {
+    "@fontsource/bangers": "*",
+    "@fontsource/black-han-sans": "*",
+    "@fontsource/comic-neue": "*",
+    "@fontsource/nanum-brush-script": "*"
+  }
+}
