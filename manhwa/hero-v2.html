@@ -1,0 +1,27 @@
+<link rel=stylesheet href=fonts.css><body style="margin:0;background:#fff"><canvas id=c width=1000 height=2330></canvas><script src=draw.js></script><script src=fx.js></script><script src=hero.js></script><script>
+(async()=>{await document.fonts.load('400 40px "Black Han Sans"','스윽');await document.fonts.load('400 40px "Nanum Brush Script"','스윽');await document.fonts.load('700 40px "Comic Neue"');
+const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1000,2330);x.save();x.beginPath();x.rect(0,0,1000,1180);x.clip();seed=4;
+// daylight academy walk, thrown out of focus
+const b=mk(1000,1500),y=b.getContext('2d');y.fillStyle=lg(y,0,0,0,900,'#8fc9ee','#d8eefa','#fff3df');y.fillRect(0,0,1000,1500);
+y.fillStyle='#e9dfd8';y.fillRect(560,120,500,900);y.fillStyle='#c9bcc0';y.fillRect(560,120,36,900);for(let r=0;r<4;r++)for(let q=0;q<3;q++){y.fillStyle='#7fa9c6';y.fillRect(640+q*130,170+r*200,82,130);y.fillStyle='#d5ecf7';y.fillRect(640+q*130,170+r*200,40,130)}
+for(let i=0;i<420;i++){const a=rnd(-60,1060),t=a<520?rnd(300,960):rnd(760,980);y.fillStyle=['#3f7f4a','#5c9e52','#86bd5e','#b7d878','#2f6642'][rnd(0,5)|0];y.globalAlpha=.85;y.beginPath();y.ellipse(a,t,rnd(14,56),rnd(10,34),rnd(0,3),0,7);y.fill()}y.globalAlpha=1;
+y.fillStyle=lg(y,0,960,0,1500,'#e8cfae','#c9a487');y.fillRect(0,960,1000,540);for(let i=0;i<40;i++){y.fillStyle=`rgba(120,80,80,${rnd(.08,.22)})`;y.beginPath();y.ellipse(rnd(0,1000),rnd(980,1500),rnd(40,190),rnd(8,24),0,0,7);y.fill()}
+x.save();x.filter='blur(9px)';x.drawImage(b,-30,-30,1060,1560);x.restore();
+for(let i=0;i<16;i++)glow(x,rnd(0,1000),rnd(0,900),rnd(20,70),'rgba(255,250,220,.35)');
+const l=hero({smirk:4});const z=l.getContext('2d');z.globalCompositeOperation='source-atop';z.fillStyle=lg(z,0,900,0,1500,'rgba(120,70,110,0)','rgba(120,70,110,.22)');z.fillRect(0,0,1000,1500);
+halo(x,l,'rgba(255,255,255,.95)',4);
+for(let i=0;i<14;i++){const a=rnd(0,1000),d=rnd(0,1400),s=rnd(8,20);x.save();x.translate(a,d);x.rotate(rnd(0,6));if(a<330||a>690){x.fillStyle='#ffc2cc';x.beginPath();x.ellipse(0,0,s,s*.5,0,0,7);x.fill();ink(x,[[-s,0],[0,-1],[s,0]],1.6,'#c9707f')}x.restore()}
+T(x,'스윽',865,620,150,{font:'Nanum Brush Script',rot:8,st:[['#2a1a22',18]],fill:'#fff'});
+x.restore();x.fillStyle='#120a10';x.fillRect(0,1176,1000,5);
+bubble(x,205,1190,180,88,"TEN YEARS…\nI REALLY CAME BACK.",[330,1050],30);
+// close-up, same head function
+const p=mk(1000,960),q=p.getContext('2d');q.fillStyle=lg(q,0,0,1000,960,'#0f2a38','#2f7f8c','#bfe9e4');q.fillRect(0,0,1000,960);seed=8;speed(q,520,430,1000,960,170,430,'rgba(235,255,252,.5)');speed(q,520,430,1000,960,90,520,'rgba(6,20,30,.55)');
+const l2=mk(1000,960),u=l2.getContext('2d');
+u.save();u.translate(505,470);u.rotate(-.06);u.scale(1.12,1.12);
+u.save();u.scale(1/.56,1/.56);u.translate(-502,-385);u.translate(500,0);u.scale(1.09,1);u.translate(-500,-34);heroBody(u,{});u.restore();
+u.translate(-530,-610);heroHead(u,{brow:9,smirk:14,look:3,d:'#3a060c',m:'#b01826',l:'#ff7a5c'});u.restore();
+u.globalCompositeOperation='source-atop';u.fillStyle=lg(u,0,0,1000,0,'rgba(20,60,90,.42)',[.5,'rgba(20,60,90,0)'],[1,'rgba(150,255,240,.16)']);u.fillRect(0,0,1000,960);
+halo(q,l2,'rgba(210,255,250,.95)',7);
+x.save();x.beginPath();x.moveTo(0,1390);x.lineTo(1000,1340);x.lineTo(1000,2260);x.lineTo(0,2300);x.closePath();x.clip();x.drawImage(p,0,1340);x.restore();x.strokeStyle='#120a10';x.lineWidth=5;for(const[a,b]of[[1390,1340],[2300,2260]]){x.beginPath();x.moveTo(0,a);x.lineTo(1000,b);x.stroke()}
+bubble(x,775,1360,190,84,"WAIT FOR ME,\nSI-WOO.",[660,1500],36);
+})()</script>
