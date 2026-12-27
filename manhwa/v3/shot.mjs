@@ -1,0 +1,3 @@
+import {chromium} from 'playwright';import fs from 'fs';
+const b=await chromium.launch();const js=fs.readFileSync('v3/paint.js','utf8')+fs.readFileSync('v3/man.js','utf8');
+await Promise.all([['full',[50,40,1100],2400,3000],['crop',[290,50,610],2320,3480]].map(async([n,v,w,h])=>{const p=await b.newPage();p.on('pageerror',e=>console.log(n,e.message));await p.setContent('<body></body>');await p.addScriptTag({content:js});const u=await p.evaluate(([v,w,h])=>panel(v,w,h,{hatch:0,look:1}).toDataURL('image/png'),[v,w,h]);fs.writeFileSync(`v3/render_${n}.png`,Buffer.from(u.split(',')[1],'base64'))}));await b.close();
