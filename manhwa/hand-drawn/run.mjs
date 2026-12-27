@@ -1,0 +1,4 @@
+import {chromium} from 'playwright';import fs from 'fs';
+const fs_=process.argv[2].split(',');fs.writeFileSync('p.html','<meta charset=utf-8>'+['brush','art',...fs_].map(f=>`<script src=${f}.js></script>`).join(''));
+const b=await chromium.launch();const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+process.cwd()+'/p.html');
+for(const fn of process.argv.slice(3)){if(fn=="full"){const u=await p.evaluate(()=>{sd=11;const x=mk();full(x);return x.c.toDataURL("image/png")});fs.writeFileSync("full_2x.png",Buffer.from(u.split(",")[1],"base64"))}const u=await p.evaluate(fn=>{sd=11;const x=mk();eval(fn)(x);const o=document.createElement('canvas');o.width=W;o.height=H;const y=o.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(x.c,0,0,W,H);return o.toDataURL('image/png')},fn);fs.writeFileSync(fn+'.png',Buffer.from(u.split(',')[1],'base64'))}await b.close();
